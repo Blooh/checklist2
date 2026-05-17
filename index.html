@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft — Checklists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --nav-h: 56px;
+  --bg: #0a0f0d;
+  --surf: #131a16;
+  --surf2: #1a2420;
+  --border: #1f2e28;
+  --green: #4ade80;
+  --green-dim: #1b3326;
+  --green-mid: #22c55e;
+  --text: #d4e8d8;
+  --text2: #6b8f74;
+  --text3: #3a5240;
+  --radius: 6px;
+  --pixel: 'VT323', monospace;
+  --body-font: 'Outfit', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--body-font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Nav ── */
+.mc-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(10,15,13,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  gap: 0;
+  z-index: 1000;
+}
+
+.mc-nav .nav-logo {
+  font-family: var(--pixel);
+  font-size: 1.4rem;
+  color: var(--green);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  flex-shrink: 0;
+  margin-right: 2rem;
+  white-space: nowrap;
+}
+
+.mc-nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mc-nav .nav-links::-webkit-scrollbar { display: none; }
+
+.mc-nav .nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text2);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.mc-nav .nav-link:hover { background: var(--surf2); color: var(--text); }
+.mc-nav .nav-link.active { background: var(--green-dim); color: var(--green); }
+
+.mc-nav .nav-link .nl-label { font-size: 12px; }
+.mc-nav .nav-link .nl-prog {
+  font-size: 10px;
+  color: var(--text3);
+  font-family: monospace;
+}
+.mc-nav .nav-link.active .nl-prog { color: var(--green-mid); opacity: 0.8; }
+
+.mc-nav .nav-home-btn {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 5px 12px;
+  background: var(--surf);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.mc-nav .nav-home-btn:hover { color: var(--green); border-color: var(--green-dim); }
+
+/* push page content below nav */
+body > :not(.mc-nav):first-of-type,
+body > div:not(.mc-nav):first-child {
+  padding-top: calc(var(--nav-h) + 1rem) !important;
+}
+
+
+/* ── Page-specific ── */
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Pixel grid bg */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74,222,128,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,222,128,0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 4rem) 2rem 5rem;
+}
+
+/* ── Hero ── */
+.hero {
+  text-align: center;
+  margin-bottom: 4rem;
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-title {
+  font-family: var(--pixel);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  color: var(--green);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 60px rgba(74,222,128,0.3);
+  margin-bottom: 0.5rem;
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--text2);
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+
+/* ── Cards grid ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surf);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--text);
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  animation: fadeUp 0.4s ease both;
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.10s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.20s; }
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-color, var(--green-mid));
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.card:hover::before { opacity: 1; }
+
+/* Accent gradient per card */
+.card[data-cat="blocks"]     { --accent-color: #4ade80; }
+.card[data-cat="blocks"]::before     { background: linear-gradient(135deg, rgba(74,222,128,0.06), transparent); }
+.card[data-cat="mobs"]       { --accent-color: #f87171; }
+.card[data-cat="mobs"]::before       { background: linear-gradient(135deg, rgba(248,113,113,0.06), transparent); }
+.card[data-cat="biomes"]     { --accent-color: #60a5fa; }
+.card[data-cat="biomes"]::before     { background: linear-gradient(135deg, rgba(96,165,250,0.06), transparent); }
+.card[data-cat="structures"] { --accent-color: #a78bfa; }
+.card[data-cat="structures"]::before { background: linear-gradient(135deg, rgba(167,139,250,0.06), transparent); }
+
+.card-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  line-height: 1;
+}
+
+.card-title {
+  font-family: var(--pixel);
+  font-size: 1.8rem;
+  color: var(--accent-color, var(--green));
+  line-height: 1;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.03em;
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: var(--text2);
+  font-weight: 300;
+  line-height: 1.5;
+  flex: 1;
+  margin-bottom: 1.25rem;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.card-stat {
+  font-size: 0.75rem;
+  color: var(--text3);
+  font-family: monospace;
+}
+
+.card-stat strong {
+  color: var(--accent-color, var(--green));
+  font-size: 1rem;
+}
+
+.card-progress {
+  flex: 1;
+  height: 4px;
+  background: var(--surf2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.card-prog-bar {
+  height: 100%;
+  background: var(--accent-color, var(--green));
+  border-radius: 99px;
+  transition: width 0.5s ease;
+  opacity: 0.8;
+}
+
+.card-cta {
+  font-size: 0.75rem;
+  color: var(--accent-color, var(--green));
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--text3);
+  font-size: 0.75rem;
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="hero">
+    <div class="hero-title">MC<br>CHECKLISTS</div>
+    <p class="hero-sub">Track everything you've collected, encountered, visited, and found.</p>
+  </div>
+    </div>
+  </div>
+
+  <div class="cards">
+
+    <a class="card" href="blocks.html" data-cat="blocks" data-sk="mc1211_v3" data-total="858">
+      <div class="card-emoji">⛏</div>
+      <div class="card-title">Blocks</div>
+      <p class="card-desc">Every survival-obtainable block in Java Edition 1.21.11 — all 858 of them, organised by material, wood type, colour variant, and more.</p>
+      <div class="card-footer">
+        <div class="card-stat"><strong id="prog-blocks">0</strong> / 858 obtained</div>
+        <div class="card-progress"><div class="card-prog-bar" id="bar-blocks" style="width:0%"></div></div>
+        <span class="card-cta">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="mobs.html" data-cat="mobs" data-sk="mc1211_mobs_v8" data-total="80">
+      <div class="card-emoji">🗡</div>
+      <div class="card-title">Mobs</div>
+      <p class="card-desc">All 80 mobs across Passive, Neutral, Hostile, Boss, and Undead categories. Rendered from game files with isometric textures.</p>
+      <div class="card-footer">
+        <div class="card-stat"><strong id="prog-mobs">0</strong> / 80 encountered</div>
+        <div class="card-progress"><div class="card-prog-bar" id="bar-mobs" style="width:0%"></div></div>
+        <span class="card-cta">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="biomes.html" data-cat="biomes" data-sk="mc1211_biomes_v1" data-total="64">
+      <div class="card-emoji">🌍</div>
+      <div class="card-title">Biomes</div>
+      <p class="card-desc">All 64 biomes — 54 Overworld, 5 Nether, 5 End — colour-coded by type with representative block icons for each.</p>
+      <div class="card-footer">
+        <div class="card-stat"><strong id="prog-biomes">0</strong> / 64 visited</div>
+        <div class="card-progress"><div class="card-prog-bar" id="bar-biomes" style="width:0%"></div></div>
+        <span class="card-cta">Open →</span>
+      </div>
+    </a>
+
+    <a class="card" href="structures.html" data-cat="structures" data-sk="mc1211_structures_v2" data-total="37">
+      <div class="card-emoji">🏛</div>
+      <div class="card-title">Structures</div>
+      <p class="card-desc">All 37 generated structures from Ancient Cities to End Cities, with real render images from mcicons.ccleaf.com.</p>
+      <div class="card-footer">
+        <div class="card-stat"><strong id="prog-structures">0</strong> / 37 found</div>
+        <div class="card-progress"><div class="card-prog-bar" id="bar-structures" style="width:0%"></div></div>
+        <span class="card-cta">Open →</span>
+      </div>
+    </a>
+
+  </div>
+
+  <footer class="site-footer">
+    Minecraft Java Edition &nbsp;·&nbsp; Progress saved in your browser &nbsp;·&nbsp; Not affiliated with Mojang
+  </footer>
+</div>
+
+
+
+<script>
+
+(function() {
+  var PAGES = [
+    { label: 'Blocks',     href: 'blocks.html',     sk: 'mc1211_v3',           total: 858 },
+    { label: 'Mobs',       href: 'mobs.html',        sk: 'mc1211_mobs_v8',      total: 80  },
+    { label: 'Biomes',     href: 'biomes.html',      sk: 'mc1211_biomes_v1',    total: 64  },
+    { label: 'Structures', href: 'structures.html',  sk: 'mc1211_structures_v2',total: 37  },
+  ];
+
+  var currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  if (!currentPage || currentPage === '') currentPage = 'index.html';
+
+  function getCount(sk) {
+    try {
+      var raw = localStorage.getItem(sk);
+      if (!raw) return 0;
+      var obj = JSON.parse(raw);
+      return Object.keys(obj).filter(function(k){ return obj[k]; }).length;
+    } catch(e) { return 0; }
+  }
+
+  // ── Build nav ──
+  var nav = document.createElement('nav');
+  nav.className = 'mc-nav';
+  nav.innerHTML =
+    '<a class="nav-logo" href="index.html">\u26CF MC Checklists</a>' +
+    '<div class="nav-links" id="mc-nav-links"></div>' +
+    '<a class="nav-back-btn" href="index.html">\u2190 Home</a>';
+  document.body.insertBefore(nav, document.body.firstChild);
+
+  function renderNav() {
+    var linksEl = document.getElementById('mc-nav-links');
+    if (!linksEl) return;
+    linksEl.innerHTML = PAGES.map(function(p) {
+      var done = getCount(p.sk);
+      var pct  = Math.round(done / p.total * 100);
+      var isActive = (currentPage === p.href);
+      return '<a class="nav-link' + (isActive ? ' active' : '') + '" href="' + p.href + '">' +
+        '<span class="nl-label">' + p.label + '</span>' +
+        '<span class="nl-prog">' + done + '/' + p.total + ' (' + pct + '%)</span>' +
+        '</a>';
+    }).join('');
+  }
+
+  // ── Index-only card counters ──
+  function refreshCards() {
+    PAGES.forEach(function(p) {
+      var id = p.href.replace('.html','');
+      var done = getCount(p.sk);
+      var pct  = (done / p.total * 100).toFixed(1);
+      var el  = document.getElementById('prog-' + id);
+      var bar = document.getElementById('bar-' + id);
+      if (el)  el.textContent = done;
+      if (bar) bar.style.width = pct + '%';
+    });
+  }
+
+  function refreshAll() {
+    renderNav();
+    if (currentPage === 'index.html' || currentPage === '' || currentPage === '/') {
+      refreshCards();
+    }
+  }
+
+  // Run immediately
+  refreshAll();
+
+  // Run on every possible return-to-page event
+  window.addEventListener('pageshow', refreshAll);
+  window.addEventListener('focus',    refreshAll);
+  window.addEventListener('storage',  refreshAll);
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) refreshAll();
+  });
+
+  // Poll every second as a guaranteed fallback
+  setInterval(refreshAll, 1000);
+})();
+
+// Card counter refresh (index only)
+(function() {
+  var LISTS = [
+    { sk: 'mc1211_v3',            total: 858, id: 'blocks' },
+    { sk: 'mc1211_mobs_v8',       total: 80,  id: 'mobs' },
+    { sk: 'mc1211_biomes_v1',     total: 64,  id: 'biomes' },
+    { sk: 'mc1211_structures_v2', total: 37,  id: 'structures' },
+  ];
+  function getCount(sk) {
+    try {
+      var raw = localStorage.getItem(sk);
+      if (!raw) return 0;
+      var obj = JSON.parse(raw);
+      return Object.keys(obj).filter(function(k){ return obj[k]; }).length;
+    } catch(e) { return 0; }
+  }
+  function refreshCards() {
+    LISTS.forEach(function(l) {
+      var done = getCount(l.sk);
+      var pct  = (done / l.total * 100).toFixed(1);
+      var el   = document.getElementById('prog-' + l.id);
+      var bar  = document.getElementById('bar-' + l.id);
+      if (el)  el.textContent = done;
+      if (bar) bar.style.width = pct + '%';
+    });
+  }
+  refreshCards();
+  window.addEventListener('pageshow',         refreshCards);
+  window.addEventListener('focus',            refreshCards);
+  window.addEventListener('storage',          refreshCards);
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) refreshCards();
+  });
+  setInterval(refreshCards, 1000);
+})();
+
+</script>
+</body>
+</html>
